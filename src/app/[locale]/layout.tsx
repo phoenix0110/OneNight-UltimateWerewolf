@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { Press_Start_2P } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
@@ -15,12 +15,39 @@ const pixelFont = Press_Start_2P({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'AI Werewolf: Midnight Hunt',
-  description: 'The classic social deduction game with AI opponents',
-};
+const BASE_URL =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  'https://one-night-wolf--onenight-werewolf-3dd14.us-east4.hosted.app';
 
 type Locale = (typeof routing.locales)[number];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'seo' });
+
+  return {
+    title: { default: t('title'), template: `%s | ${t('siteName')}` },
+    description: t('description'),
+    alternates: {
+      canonical: `${BASE_URL}/${locale}`,
+      languages: {
+        en: `${BASE_URL}/en`,
+        zh: `${BASE_URL}/zh`,
+        'x-default': `${BASE_URL}/en`,
+      },
+    },
+    openGraph: {
+      title: t('title'),
+      description: t('description'),
+      locale,
+      type: 'website',
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
