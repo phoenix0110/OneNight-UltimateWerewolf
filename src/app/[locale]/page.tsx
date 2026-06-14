@@ -5,8 +5,7 @@ import { CreemCheckout } from '@creem_io/nextjs';
 import { useTranslations } from 'next-intl';
 import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
-import LanguageToggle from '@/components/ui/LanguageToggle';
-import UserDropdown from '@/components/ui/UserDropdown';
+import Navbar from '@/components/ui/Navbar';
 
 import type { User } from 'firebase/auth';
 
@@ -65,26 +64,7 @@ export default function LandingPage() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-base)' }}>
-      {/* ── Header ── */}
-      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px' }}>
-        <span className="font-pixel text-glow-moon" style={{ color: 'var(--accent-moon)', fontSize: 13 }}>
-          {t('common.appName')}
-        </span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <LanguageToggle />
-          {user ? (
-            <UserDropdown />
-          ) : (
-            <button
-              onClick={() => setShowLoginModal(true)}
-              className="btn btn-ghost"
-              style={{ fontSize: 12, minHeight: 36, padding: '6px 12px' }}
-            >
-              {t('common.login')}
-            </button>
-          )}
-        </div>
-      </header>
+      <Navbar onLoginRequest={() => setShowLoginModal(true)} />
 
       {/* ── Hero ── */}
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 16px', textAlign: 'center' }}>
